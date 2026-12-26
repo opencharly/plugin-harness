@@ -41,6 +41,14 @@ func TestTheSchemaTakesAHarnessAndNothingElse(t *testing.T) {
 	})
 }
 
+func TestANodeNamesItsHarnessesAndNothingMore(t *testing.T) {
+	plugintest.Schema(t, map[string]map[string]bool{
+		"#HarnessType.key":  {`"reviewer"`: true, `"tools.reviewer"`: true, `"Claude Code"`: false},
+		"#HarnessType.need": {`{}`: true, `{"model":"m"}`: false, `{"exclusive":true}`: false},
+		"#HarnessType.use":  {`{}`: true, `{"default":"reviewer"}`: false},
+	})
+}
+
 // TestAHarnessThatSaysNoMoreOnlyObserves: the schema gives it the least permission, and its prompt on argv.
 func TestAHarnessThatSaysNoMoreOnlyObserves(t *testing.T) {
 	ctx := cuecontext.New()

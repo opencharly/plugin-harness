@@ -1,11 +1,13 @@
 # plugin-harness
 
-The kind `harness`: an AI command-line tool that a step gives a prompt.
+The kind `harness`: an AI command-line tool that a step gives a prompt. The capability type `harness`: the AI tools
+that a node works with.
 
 ## What it provides
 
 - `kind:harness` — the command line of an AI tool, the model and the tools it uses, what it is permitted to
   do, and when a run of it has taken too long.
+- `type:harness` — an entry of `need:` or `use:` that names a harness by the name of its node.
 
 ## Use it
 
@@ -41,7 +43,20 @@ web:
 `description` and `argv` are required. `argv` is a list: the program, then each argument. The tool only observes
 what it works on, unless the node's `permission` says more.
 
-Run `charly box validate` in the repository's root to check the entry.
+A candy, a box or a deployment that works with a harness names its node:
+
+```yaml
+desk:
+  description: A desk whose tools ask a reviewer.
+  need:
+    harness:
+      reviewer: {}
+```
+
+The key is the name of the harness's node, not of its program. Under `need:`, the deployment does not start without
+the harness. Under `use:`, which is written the same way, it starts without it.
+
+Run `charly box validate` in the repository's root to check the entries.
 
 Full reference: https://opencharly.ai/reference/plugin/github-com-opencharly-plugin-harness/plugin-harness/
 
